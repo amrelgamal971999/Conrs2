@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L) | أخصائي التخاطب عمرو الجمل</title>
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & 100% STATIC MEDICAL PALETTE
+           (Zero @keyframes, zero animations, zero transform motion)
+           ========================================================= */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-soft: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --primary: #1E3A5F;
+            --primary-dark: #152A45;
+            --primary-light: #EFF6FF;
+            --primary-border: #BFDBFE;
+
+            --accent: #2563EB;
+            --accent-light: #DBEAFE;
+
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+
+            /* Severity Colors */
+            --sev-norm: #15803D;
+            --sev-norm-bg: #F0FDF4;
+            --sev-norm-bd: #BBF7D0;
+
+            --sev-mild: #B45309;
+            --sev-mild-bg: #FFFBEB;
+            --sev-mild-bd: #FDE68A;
+
+            --sev-mod: #C2410C;
+            --sev-mod-bg: #FFF7ED;
+            --sev-mod-bd: #FED7AA;
+
+            --sev-high: #B91C1C;
+            --sev-high-bg: #FEF2F2;
+            --sev-high-bd: #FECACA;
+
+            --sev-vhigh: #7F1D1D;
+            --sev-vhigh-bg: #FEE2E2;
+            --sev-vhigh-bd: #FCA5A5;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        /* =========================================================
+           2. TOP SALAWAT STRIP, HEADER & FIXED STEPPER
+           ========================================================= */
+        .salawat-strip {
+            background: var(--primary-light);
+            border-bottom: 1px solid var(--primary-border);
+            width: 100%;
+            padding: 6px 14px;
+            padding-top: calc(6px + var(--safe-top));
+        }
+
+        .salawat-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .salawat-btn {
+            min-height: 30px;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: #FFFFFF;
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .salawat-num {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 0 7px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .app-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            width: 100%;
+        }
+
+        .header-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .brand-credit {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .saved-trigger {
+            min-height: 42px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .saved-badge {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 99px;
+        }
+
+        .stepper-bar {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            width: 100%;
+        }
+
+        .stepper-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .step-btn {
+            min-height: 44px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border-soft);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           3. MAIN LAYOUT, CARDS, BUTTONS & TABLES
+           ========================================================= */
+        .app-main {
+            flex: 1;
+            width: 100%;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+        }
+
+        .stack-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .stack-md {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-right: 10px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .sub-note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid transparent;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+
+        .btn-soft {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border-soft);
+        }
+
+        .btn-danger-outline {
+            background: #FFFFFF;
+            color: var(--sev-high);
+            border-color: var(--sev-high-bd);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .actions-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: center;
+        }
+
+        .clinical-table th,
+        .clinical-table td {
+            padding: 8px 8px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .clinical-table th {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        /* Severity Badges */
+        .sev-pill {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .sev-norm { color: var(--sev-norm); background: var(--sev-norm-bg); border-color: var(--sev-norm-bd); }
+        .sev-mild { color: var(--sev-mild); background: var(--sev-mild-bg); border-color: var(--sev-mild-bd); }
+        .sev-mod { color: var(--sev-mod); background: var(--sev-mod-bg); border-color: var(--sev-mod-bd); }
+        .sev-high { color: var(--sev-high); background: var(--sev-high-bg); border-color: var(--sev-high-bd); }
+        .sev-vhigh { color: var(--sev-vhigh); background: var(--sev-vhigh-bg); border-color: var(--sev-vhigh-bd); }
+
+        /* =========================================================
+           4. STEP 1: INTRO, FORM & RESPONSE GUIDE
+           ========================================================= */
+        .intro-box {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 12px;
+            padding: 15px 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: var(--text-body);
+        }
+
+        .intro-box h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .req-star {
+            color: var(--sev-high);
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            line-height: 1.65;
+            padding: 10px 12px;
+        }
+
+        .gender-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .gender-btn {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .gender-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .norm-badge-box {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .norm-ok {
+            background: var(--sev-norm-bg);
+            border: 1px solid var(--sev-norm-bd);
+            color: var(--sev-norm);
+        }
+
+        .norm-err {
+            background: var(--sev-high-bg);
+            border: 1px solid var(--sev-high-bd);
+            color: var(--sev-high);
+        }
+
+        .guide-4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .guide-pill {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .guide-num {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+
+        /* =========================================================
+           5. STEP 2: 80 ITEMS (PAGINATED 10/PAGE, ALL, INDEX 1-80)
+           ========================================================= */
+        .step2-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 25;
+            background: #FFFFFF;
+            border: 1px solid var(--primary-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            width: 100%;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: var(--bg-subtle);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 99px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            gap: 4px;
+        }
+
+        .mode-tab {
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .mode-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .page-tabs-row {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .page-tab-btn {
+            min-height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-page);
+            color: var(--text-body);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .page-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .page-tab-btn.done:not(.active) {
+            background: var(--sev-norm-bg);
+            border-color: var(--sev-norm-bd);
+            color: var(--sev-norm);
+        }
+
+        .index-grid-80 {
+            display: grid;
+            grid-template-columns: repeat(16, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .idx-btn {
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .idx-btn.answered {
+            background: var(--sev-norm-bg);
+            border-color: var(--sev-norm-bd);
+            color: var(--sev-norm);
+        }
+
+        .item-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 13px 14px;
+        }
+
+        .item-card.answered-card {
+            background: #FAFDFE;
+            border-color: var(--primary-border);
+        }
+
+        .item-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .item-num {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-body);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-card.answered-card .item-num {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .item-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-top: 3px;
+        }
+
+        .ans-4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .ans-btn {
+            min-height: 44px;
+            padding: 8px 6px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .ans-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .missing-banner {
+            background: var(--sev-mild-bg);
+            border: 1.5px solid var(--sev-mild);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sev-mild);
+        }
+
+        /* =========================================================
+           6. STEP 3: REPORT & PURE HTML/CSS COMPACT CHARTS
+           ========================================================= */
+        .report-header-box {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .report-header-box h2 {
+            font-size: 18.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .report-header-box .rep-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .report-header-box .rep-credit {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 12px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* 4 KPI Cards */
+        .kpi-4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .kpi-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 11px 10px;
+            text-align: center;
+        }
+
+        .kpi-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        /* Chart 1: Compact 14-Scale T-Score Profile (2 cols desktop/print, 1 col mobile) */
+        .profile-14-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+        }
+
+        .prof-row {
+            padding: 5px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .prof-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .prof-name {
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .prof-t {
+            flex-shrink: 0;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .t-track {
+            position: relative;
+            width: 100%;
+            height: 11px;
+            background: var(--bg-subtle);
+            border-radius: 6px;
+        }
+
+        .t-fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        /* Markers on 30..90 scale (RTL: right=0% is T=30, right=100% is T=90) */
+        /* T=56 -> (56-30)/60 = 43.33% | T=70 -> (70-30)/60 = 66.67% */
+        .t-mark {
+            position: absolute;
+            top: -2px;
+            bottom: -2px;
+            width: 2px;
+            z-index: 2;
+        }
+
+        .t-mark-56 {
+            right: 43.33%;
+            background: #D97706;
+        }
+
+        .t-mark-70 {
+            right: 66.67%;
+            background: #DC2626;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .legend-line {
+            display: inline-block;
+            width: 12px;
+            height: 3px;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        /* Chart 2: DSM-IV & Key Indices Horizontal Cards */
+        .dsm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dsm-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        /* Chart 3: Severity Distribution 5 Cards */
+        .dist-5-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .dist-box {
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+            border: 1px solid var(--border-soft);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .dist-count {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+            margin: 3px 0;
+        }
+
+        /* High Frequency Items (Score = 3) */
+        .high3-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .high3-item {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-right: 3px solid var(--sev-high);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .high3-tags {
+            flex-shrink: 0;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 6px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        /* Signature Block */
+        .sig-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        .sig-line {
+            margin-top: 28px;
+            border-top: 1px solid var(--border-strong);
+            padding-top: 4px;
+            color: var(--text-muted);
+        }
+
+        .print-footer-credit {
+            text-align: center;
+            margin-top: 14px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Modal & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: #FFFFFF;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .saved-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: var(--text-main);
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 14px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+            border-top: 1px solid var(--border-soft);
+            background: #FFFFFF;
+        }
+
+        /* =========================================================
+           7. RESPONSIVE MOBILE BREAKPOINTS
+           ========================================================= */
+        @media (max-width: 680px) {
+            .card {
+                padding: 15px 13px;
+            }
+            .form-grid,
+            .meta-grid,
+            .kpi-4-grid,
+            .profile-14-grid,
+            .high3-grid,
+            .sig-grid {
+                grid-template-columns: 1fr;
+            }
+            .guide-4-grid,
+            .ans-4-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .page-tabs-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .index-grid-80 {
+                grid-template-columns: repeat(8, 1fr);
+            }
+            .dist-5-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================================================
+           8. DEDICATED PROFESSIONAL A4 PRINT LAYOUT
+           ========================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+
+            html, body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 9.2pt !important;
+                line-height: 1.42 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .app-main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                padding: 11px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-bottom: 9px !important;
+            }
+
+            .meta-grid,
+            .kpi-4-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+
+            .profile-14-grid,
+            .high3-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .dist-5-grid {
+                grid-template-columns: repeat(5, 1fr) !important;
+            }
+
+            .sig-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .print-page-break {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Calm Static Top Salawat Strip -->
+    <div class="salawat-strip no-print">
+        <div class="salawat-inner">
+            <span>صلِّ على محمد وآل محمد</span>
+            <button type="button" class="salawat-btn" onclick="incrementSalawat()">
+                <span>تسجيل صلاة</span>
+                <span id="salawat-counter" class="salawat-num">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-badge" aria-hidden="true">CPRS</div>
+                <div>
+                    <div class="brand-title">مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L)</div>
+                    <div class="brand-credit">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                </div>
+            </div>
+
+            <button type="button" class="saved-trigger" onclick="openSavedModal()">
+                <span>سجل الحالات</span>
+                <span id="saved-count-badge" class="saved-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Fixed 3-Step Stepper -->
+    <nav class="stepper-bar no-print" aria-label="خطوات التطبيق">
+        <div class="stepper-inner">
+            <button type="button" id="stepper-1" class="step-btn active" onclick="goToStep(1)">
+                <span class="step-num">1</span>
+                <span>بيانات الحالة والتهيئة</span>
+            </button>
+            <button type="button" id="stepper-2" class="step-btn" onclick="goToStep(2)">
+                <span class="step-num">2</span>
+                <span>تطبيق البنود (80)</span>
+            </button>
+            <button type="button" id="stepper-3" class="step-btn" onclick="goToStep(3)">
+                <span class="step-num">3</span>
+                <span>التقرير والطباعة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CENTERED COLUMN (max-width: 840px)
+         ========================================================= -->
+    <main class="app-main">
+
+        <!-- =====================================================
+             STEP 1: بيانات الحالة والتهيئة
+             ===================================================== -->
+        <section id="step-1" class="stack-lg no-print">
+            <div class="card">
+                <div class="intro-box">
+                    <h2>مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L)</h2>
+                    <p>أداة تقدير إكلينيكية مقنّنة تُطبَّق من سن <strong>3 سنوات حتى 17 سنة</strong>، تتكون من <strong>80 بنداً</strong> موزعة على <strong>14 مقياساً فرعياً (A – N)</strong>، وتُصحَّح تلقائياً باستخدام <strong>10 جداول معيارية</strong> دقيقة حسب الجنس والفئة العمرية.</p>
+                </div>
+
+                <div class="section-title">بيانات الحالة (العمر والجنس إلزاميان لاختيار الجدول المعياري)</div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="case-name">اسم الطفل / الحالة</label>
+                        <input type="text" id="case-name" class="form-control" placeholder="أدخل اسم الطفل">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-age">العمر بالسنوات (3 إلى 17) <span class="req-star">*</span></label>
+                        <input type="number" id="case-age" class="form-control" min="3" max="17" placeholder="مثال: 8" oninput="updateNormPreview()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>الجنس <span class="req-star">*</span></label>
+                        <div class="gender-grid">
+                            <button type="button" id="gender-M" class="gender-btn" onclick="setGender('M')">ذكر</button>
+                            <button type="button" id="gender-F" class="gender-btn" onclick="setGender('F')">أنثى</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-grade">الصف الدراسي / المدرسة</label>
+                        <input type="text" id="case-grade" class="form-control" placeholder="مثال: الصف الثالث الابتدائي">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-rater">القائم بالتقدير</label>
+                        <select id="case-rater" class="form-control">
+                            <option value="الأم">الأم</option>
+                            <option value="الأب">الأب</option>
+                            <option value="ولي الأمر">ولي الأمر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-examiner">الفاحص</label>
+                        <input type="text" id="case-examiner" class="form-control" value="أخصائي التخاطب عمرو الجمل">
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="case-date">تاريخ التطبيق</label>
+                        <input type="date" id="case-date" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Dynamic Norm Group Preview -->
+                <div id="norm-preview-box" class="norm-badge-box norm-err hidden" style="margin-bottom:16px;"></div>
+
+                <!-- Response Guide -->
+                <div class="section-title">دليل الاستجابة</div>
+                <div class="guide-4-grid">
+                    <div class="guide-pill"><span class="guide-num">0</span>لا</div>
+                    <div class="guide-pill"><span class="guide-num">1</span>نادراً</div>
+                    <div class="guide-pill"><span class="guide-num">2</span>أحياناً</div>
+                    <div class="guide-pill"><span class="guide-num">3</span>دائماً</div>
+                </div>
+
+                <!-- Step 1 Actions -->
+                <div class="actions-row">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-soft" onclick="fillDemoCase()">تعبئة تجريبية سريعة</button>
+                        <button type="button" class="btn btn-outline" onclick="openSavedModal()">سجل الحالات المحفوظة</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="startAssessment()">بدء التطبيق (الانتقال للبنود) ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 2: تطبيق البنود الـ 80
+             ===================================================== -->
+        <section id="step-2" class="hidden stack-md no-print">
+
+            <!-- Sticky Progress & Navigation Bar -->
+            <div class="step2-sticky">
+                <div class="actions-row">
+                    <div style="font-size:13.5px; font-weight:700;">
+                        المُجاب عنه: <strong id="ans-count-txt" style="color:var(--accent);">0</strong> / 80 بنداً
+                        <span style="color:#CBD5E1; margin:0 6px;">|</span>
+                        <span id="page-status-txt" style="color:var(--primary);">الصفحة 1 من 8</span>
+                    </div>
+
+                    <div class="actions-group">
+                        <div class="mode-switch">
+                            <button type="button" id="mode-pages" class="mode-tab active" onclick="setViewMode('pages')">صفحات منظمة (10/صفحة)</button>
+                            <button type="button" id="mode-all" class="mode-tab" onclick="setViewMode('all')">عرض الكل (1–80)</button>
+                        </div>
+                        <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:12px;" onclick="toggleIndex80()">فهرس الأرقام (1–80)</button>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="step2-progress-fill" class="progress-fill" style="width:0%;"></div>
+                </div>
+
+                <!-- 8 Page Tabs (Shown in Pages Mode) -->
+                <div id="page-tabs-row" class="page-tabs-row"></div>
+
+                <!-- Collapsible 1–80 Index Grid -->
+                <div id="index-grid-80" class="index-grid-80 hidden"></div>
+            </div>
+
+            <!-- Items Render Area -->
+            <div id="items-render-area" class="stack-md"></div>
+
+            <!-- Missing Items Validation Banner -->
+            <div id="missing-banner" class="missing-banner hidden">
+                <span id="missing-banner-text"></span>
+                <button type="button" class="btn btn-primary" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="jumpToFirstMissing()">الانتقال لأول بند ناقص</button>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="card" style="padding:12px 16px;">
+                <div class="actions-row">
+                    <button type="button" id="btn-prev-page" class="btn btn-outline" onclick="prevPage()">الصفحة السابقة</button>
+                    <button type="button" id="btn-next-page" class="btn btn-primary" onclick="nextPage()">الصفحة التالية ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 3: التقرير الإكلينيكي والإحصائي الشامل + الطباعة A4
+             ===================================================== -->
+        <section id="step-3" class="hidden stack-lg">
+
+            <!-- Toolbar (Hidden on Print) -->
+            <div class="card no-print" style="padding:14px 16px;">
+                <div class="actions-row" style="margin-bottom:10px;">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-primary" onclick="printFinalReport()">طباعة التقرير النهائي / حفظ PDF</button>
+                        <button type="button" class="btn btn-accent" onclick="saveCurrentCase()">حفظ الحالة في السجل</button>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(2)">تعديل الإجابات</button>
+                        <button type="button" class="btn btn-danger-outline" onclick="startNewCase()">حالة جديدة</button>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700; color:var(--text-body);">
+                    <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="cb-raw-breakdown" onchange="toggleOptionalSection('appendix-raw-card', this.checked)" style="width:16px; height:16px; accent-color:var(--primary);">
+                        <span>تضمين جدول تجميع الدرجات الخام للمقاييس الفرعية (تفصيل درجات كل بند داخل كل بُعد A–N)</span>
+                    </label>
+                    <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="cb-all-80" onchange="toggleOptionalSection('appendix-80-card', this.checked)" style="width:16px; height:16px; accent-color:var(--primary);">
+                        <span>تضمين ملحق استجابات البنود الـ 80 كاملة</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 1. Official Report Header + Case Info + 4 KPI Cards -->
+            <div class="card">
+                <div class="report-header-box">
+                    <h2>تقرير مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L)</h2>
+                    <div class="rep-sub">التقرير الإكلينيكي والإحصائي الشامل (80 بنداً — 14 مقياساً فرعياً)</div>
+                    <div class="rep-credit">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                </div>
+
+                <div id="rep-meta-grid" class="meta-grid"></div>
+                <div id="rep-kpi-grid" class="kpi-4-grid"></div>
+            </div>
+
+            <!-- 2. Official 14-Subscale Scoring Table (A–N) -->
+            <div class="card">
+                <div class="section-title">جدول حساب الدرجات الرسمي (المقاييس الفرعية A – N)</div>
+                <div class="table-wrap">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th style="width:42px;">الرمز</th>
+                                <th class="text-right">الاختبار الفرعي</th>
+                                <th style="width:88px;">الدرجة الخام</th>
+                                <th style="width:74px;">الدرجة التائية (T)</th>
+                                <th class="text-right">التفسير</th>
+                                <th style="width:155px;">تقدير الاضطراب / الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scores-14-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Chart 1: Compact 14-Scale T-Score Profile (Pure HTML/CSS, Zero Text Clipping) -->
+            <div class="card">
+                <div class="section-title">البروفيل التائي الإحصائي للمقاييس الـ 14 (من 30 إلى 90)</div>
+                <div id="chart-14-profile" class="profile-14-grid"></div>
+                <div class="chart-legend">
+                    <span><span class="legend-line" style="background:#D97706;"></span>الخط البرتقالي = حد الارتفاع الإكلينيكي (T = 56)</span>
+                    <span><span class="legend-line" style="background:#DC2626;"></span>الخط الأحمر = حد الارتفاع الشديد (T = 70)</span>
+                </div>
+            </div>
+
+            <!-- 4. Chart 2: DSM-IV Axes (L, M, N) & Key Indices (H, K) -->
+            <div class="card">
+                <div class="section-title">مقارنة محاور DSM-IV (L، M، N) والمؤشرات الرئيسية (H، K)</div>
+                <div id="chart-dsm-indices" class="dsm-list"></div>
+            </div>
+
+            <!-- 5. Chart 3: Severity Distribution across the 14 Subscales -->
+            <div class="card">
+                <div class="section-title">توزيع مستويات الشدة عبر المقاييس الفرعية الـ 14</div>
+                <div id="chart-severity-dist" class="dist-5-grid"></div>
+            </div>
+
+            <!-- 6. Official Reference Interpretation Table -->
+            <div class="card">
+                <div class="section-title">جدول تفسير الدرجات المرجعي الرسمي</div>
+                <div class="table-wrap">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th style="width:110px;">الدرجة التائية</th>
+                                <th class="text-right">التفسير</th>
+                                <th>تقدير الاضطراب</th>
+                                <th>الملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>أقل من 30</strong></td><td class="text-right">أقل من المتوسط بدرجة كبيرة جداً</td><td>لا يوجد اضطراب ADHD</td><td>لا يعبر عن وجود مشكلة</td></tr>
+                            <tr><td><strong>30 – 34</strong></td><td class="text-right">أقل من المتوسط بدرجة كبيرة</td><td>لا يوجد اضطراب ADHD</td><td>لا يعبر عن وجود مشكلة</td></tr>
+                            <tr><td><strong>35 – 39</strong></td><td class="text-right">أقل من المتوسط</td><td>لا يوجد اضطراب ADHD</td><td>لا يعبر عن وجود مشكلة</td></tr>
+                            <tr><td><strong>40 – 44</strong></td><td class="text-right">أقل من المتوسط بدرجة طفيفة</td><td>لا يوجد اضطراب ADHD</td><td>لا يعبر عن وجود مشكلة</td></tr>
+                            <tr><td><strong>45 – 55</strong></td><td class="text-right">متوسط (طبيعي)</td><td>لا يوجد اضطراب ADHD</td><td>لا يعبر عن وجود مشكلة</td></tr>
+                            <tr style="background:var(--sev-mild-bg);"><td><strong>56 – 60</strong></td><td class="text-right">فوق المتوسط بدرجة طفيفة</td><td>ADHD (بدرجة بسيطة)</td><td>يعبر عن وجود مشكلة</td></tr>
+                            <tr style="background:var(--sev-mod-bg);"><td><strong>61 – 65</strong></td><td class="text-right">فوق المتوسط</td><td>ADHD (بدرجة متوسطة)</td><td>يعبر عن وجود مشكلة</td></tr>
+                            <tr style="background:var(--sev-high-bg);"><td><strong>66 – 70</strong></td><td class="text-right">فوق المتوسط بدرجة كبيرة</td><td>ADHD (بدرجة مرتفعة)</td><td>يعبر عن وجود مشكلة</td></tr>
+                            <tr style="background:var(--sev-vhigh-bg);"><td><strong>أعلى من 70</strong></td><td class="text-right">فوق المتوسط بدرجة كبيرة جداً</td><td>ADHD (بدرجة مرتفعة جداً)</td><td>يعبر عن وجود مشكلة</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7. Highest Frequency Behaviors (Score = 3 = دائماً) -->
+            <div class="card">
+                <div class="actions-row" style="margin-bottom:10px;">
+                    <div class="section-title" style="margin-bottom:0;">أبرز السلوكيات الأعلى تكراراً (الدرجة 3 = دائماً)</div>
+                    <span id="high3-count-badge" class="sev-pill sev-high">0 بند</span>
+                </div>
+                <div id="high3-list" class="high3-grid"></div>
+            </div>
+
+            <!-- 8. Auto-Generated Editable Clinical Report & Recommendations -->
+            <div class="card">
+                <div class="actions-row" style="margin-bottom:10px;">
+                    <div class="section-title" style="margin-bottom:0;">التقرير السردي والتوصيات الإكلينيكية</div>
+                    <button type="button" class="btn btn-soft no-print" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="regenerateAutoNotes()">إعادة توليد الملاحظات التلقائية</button>
+                </div>
+                <textarea id="clinical-notes-input" rows="12" class="form-control no-print" oninput="syncPrintNotes()"></textarea>
+                <div id="clinical-notes-print" class="print-only" style="white-space:pre-wrap; font-size:9.3pt; line-height:1.65; color:#0F172A;"></div>
+            </div>
+
+            <!-- 9. Optional Appendix 1: Raw Score Breakdown per Subscale (A–N) -->
+            <div id="appendix-raw-card" class="card hidden print-page-break">
+                <div class="section-title">ملحق (1): جدول تجميع الدرجات الخام للمقاييس الفرعية (A – N)</div>
+                <div class="table-wrap">
+                    <table class="clinical-table" style="font-size:11.5px;">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">البُعد</th>
+                                <th class="text-right" style="width:170px;">الاختبار الفرعي</th>
+                                <th class="text-right">تفصيل درجات البنود (رقم البند: الدرجة)</th>
+                                <th style="width:65px;">المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appendix-raw-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 10. Optional Appendix 2: All 80 Responses -->
+            <div id="appendix-80-card" class="card hidden print-page-break">
+                <div class="section-title">ملحق (2): استجابات البنود الـ 80 كاملة</div>
+                <div class="table-wrap">
+                    <table class="clinical-table" style="font-size:11px;">
+                        <thead>
+                            <tr>
+                                <th style="width:36px;">م</th>
+                                <th class="text-right">البند</th>
+                                <th style="width:72px;">الاستجابة</th>
+                                <th style="width:48px;">الدرجة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appendix-80-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 11. Official Signature & Approval Footer -->
+            <div class="card">
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">الاعتماد والتوقيع الرسمي</div>
+                <div class="sig-grid">
+                    <div>
+                        <div>اسم الفاحص</div>
+                        <div id="sig-examiner" class="sig-line">أخصائي التخاطب عمرو الجمل</div>
+                    </div>
+                    <div>
+                        <div>التوقيع</div>
+                        <div class="sig-line"></div>
+                    </div>
+                    <div>
+                        <div>التاريخ</div>
+                        <div id="sig-date" class="sig-line"></div>
+                    </div>
+                </div>
+                <div class="print-footer-credit">
+                    مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه (CPRS-R:L) — تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="app-footer no-print">
+        مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L) • تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+    </footer>
+
+    <!-- Saved Cases Modal -->
+    <div id="saved-modal" class="modal-backdrop hidden no-print" onclick="closeSavedModal()">
+        <div class="modal-panel" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <strong style="font-size:15px;">سجل الحالات المحفوظة محلياً</strong>
+                <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px;" onclick="closeSavedModal()">✕</button>
+            </div>
+            <div id="saved-cases-list" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Static Toast Container -->
+    <div id="toast-box" class="toast-box no-print"></div>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT (EXACT DATA & 10 NORMATIVE TABLES)
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. EXACT 80 ITEMS (1 TO 80)
+           --------------------------------------------------------- */
+        const ITEMS_80 = [
+            "مضايق وزعلان",
+            "لديه صعوبة في أداء الواجب أو إنهائه",
+            "يتحرك كثيراً وكأنه يعمل بموتور",
+            "خجول أو يخاف بسهولة",
+            "يحب أن يكون كل شيء مضبوطاً",
+            "ليس لديه أصدقاء",
+            "يعاني من أمراض المعدة (يشتكي من ألم في البطن)",
+            "يتخانق ويتشاجر",
+            "يتجنب الأنشطة التي تحتاج لنشاط ذهني",
+            "يعاني من صعوبة بالتركيز لمدة طويلة في الأعمال والألعاب",
+            "يجادل مع الكبار",
+            "يفشل في إنهاء مهماته أو واجباته (لا يستطيع إنهاء الأشياء للآخر)",
+            "صعب السيطرة عليه في الأماكن العامة مثل المول أو السوق",
+            "يخاف من الناس",
+            "يتأكد من الأشياء مراراً وتكراراً (يسأل نفس السؤال أكثر من مرة)",
+            "يخسر أصحابه بسرعة (يتضايقون من تصرفاته ولا يحبون اللعب معه)",
+            "يشتكي من ألم أو وجع",
+            "كثير الحركة وغير هادئ وغير مستقر",
+            "يعاني من مشكلة في التركيز في الفصل أو الدرس",
+            "لا يستمع لما يقال له",
+            "يفقد أعصابه",
+            "يحتاج لشخص يتابعه دائماً لكي ينهي واجبه",
+            "يجري ويتسلق في مواقف أو أماكن لا يصلح فيها هذا التصرف",
+            "يخاف من المواقف الجديدة",
+            "يهتم بالنظافة إلى حد كبير ومزعج",
+            "لا يعرف كيف يكوّن صداقات (لا يكسب أو يتعرف على أصحاب جدد)",
+            "يعاني من ألم أو أوجاع أو يشتكي من المعدة قبل الذهاب للمدرسة",
+            "سهل الاستثارة ومندفع",
+            "لا يتبع التعليمات ويفشل في إنهاء الواجبات والمهام المطلوبة منه رغم فهمه للمعلومات",
+            "يعاني من صعوبة في تنظيم الواجبات والأنشطة (لا يحدد أولوية الأنشطة)",
+            "متهيج",
+            "كثير الحركة والقلق",
+            "يخاف أن يجلس وحده في مكان",
+            "لا بد أن تُعمل الأشياء بنفس الطريقة كل مرة",
+            "لا يدعو أحداً من زملائه عنده في البيت",
+            "يعاني من الصداع",
+            "يفشل في إنهاء الأشياء والواجبات التي بدأ فيها",
+            "تركيزه قليل وسهل أن يتشتت بسرعة",
+            "يتكلم كثيراً",
+            "يعاند أو يرفض بقوة أن يلتزم بطلبات الكبار",
+            "لا ينتبه للتفاصيل ويرتكب أخطاء وإهمالاً في المدرسة أو أي نشاط آخر",
+            "يعاني من صعوبة في انتظار دوره في اللعب أو الطابور",
+            "يعاني من مخاوف كثيرة",
+            "لديه طقوس لا بد أن يؤديها",
+            "تشتت تركيزه ومدى الانتباه يعتبر مشكلة",
+            "يشتكي من المرض رغم أنه لا يوجد به شيء",
+            "مزاجه حاد وينفجر بعصبية",
+            "يتشتت تركيزه عند إعطائه تعليمات لعمل شيء",
+            "يقاطع ويتدخل في حديث الآخرين وألعابهم",
+            "كثير النسيان في نشاطه اليومي",
+            "لا يستطيع فهم الرياضيات",
+            "يتحرك كثيراً أثناء الأكل بين الملعقة والأخرى",
+            "يخاف من الظلام والحيوانات والحشرات",
+            "يضع لنفسه أهدافاً عالية",
+            "يفرك ويتململ بيده وقدمه أثناء الجلوس على الكرسي",
+            "مدى تركيزه قليل",
+            "يتضايق بسهولة مع الآخرين وسريع الغضب",
+            "خطه سيئ",
+            "يعاني من صعوبة في اللعب أو الانشغال في أي نشاط مسلٍّ بهدوء",
+            "خجول ومنطوٍ",
+            "يلوم الآخرين على أخطائه وسوء تصرفاته",
+            "كثير الفرك والململة",
+            "فوضوي وغير منظم في المدرسة والبيت",
+            "يتضايق إذا نظّم أحد حاجاته أو أدواته",
+            "يتعلق بالوالدين أو أحد الكبار",
+            "يزعج الأطفال الآخرين",
+            "يتعمد عمل أشياء تضايق الآخرين",
+            "طلباته لا بد أن تُجاب في الحال — سهل الإحباط",
+            "لا يركز في شيء إلا إذا كان مهتماً به",
+            "حقود — كيّاد — انتقامي",
+            "يفقد الأشياء اللازمة لتأدية واجباته (أقلام، كتب، أدوات)",
+            "يشعر بأنه أقل من الآخرين",
+            "يبدو متعباً أو بطيئاً طوال الوقت",
+            "لا يستطيع القراءة — لا يحفظ الحروف",
+            "يبكي بسهولة وكثيراً",
+            "يترك كرسيه في الفصل أو مواقف يجب أن يجلس فيها",
+            "يتغير مزاجه بسرعة تغيراً كبيراً (يكون مبسوطاً ويصبح زعلاناً)",
+            "يُحبط بسهولة بعد محاولة إنجاز أي شيء",
+            "سهل أن يتشتت تركيزه بأي مؤثرات خارجية",
+            "يجيب بسرعة قبل الانتهاء من السؤال"
+        ];
+
+        /* ---------------------------------------------------------
+           2. EXACT 14 SUBSCALES (A–N) WITH ITEM 58 CORRECTED IN B
+           --------------------------------------------------------- */
+        const SUBSCALES = [
+            { key: 'A', name: 'العناد', items: [1, 8, 11, 21, 31, 40, 57, 61, 67, 70], max: 30 },
+            { key: 'B', name: 'مشكلات معرفية - نقص انتباه', items: [2, 9, 12, 19, 22, 29, 41, 50, 51, 58, 71, 74], max: 36 },
+            { key: 'C', name: 'فرط الحركة', items: [3, 13, 23, 28, 32, 42, 52, 59, 80], max: 27 },
+            { key: 'D', name: 'القلق - الخجل', items: [4, 14, 24, 33, 43, 53, 60, 65], max: 24 },
+            { key: 'E', name: 'الإتقان', items: [5, 15, 25, 34, 44, 54, 64], max: 21 },
+            { key: 'F', name: 'مشكلات اجتماعية', items: [6, 16, 26, 35, 72], max: 15 },
+            { key: 'G', name: 'المشكلات النفس جسمية', items: [7, 17, 27, 36, 46, 73], max: 18 },
+            { key: 'H', name: 'دليل فرط الحركة ونقص الانتباه', items: [9, 19, 29, 38, 45, 48, 55, 56, 63, 69, 76, 78], max: 36 },
+            { key: 'I', name: 'دليل الاستثارة والاندفاع', items: [18, 28, 37, 38, 62, 66, 68], max: 21 },
+            { key: 'J', name: 'العاطفة', items: [47, 75, 77], max: 9 },
+            { key: 'K', name: 'المؤشر العام', items: [18, 28, 37, 38, 47, 62, 66, 68, 75, 77], max: 30 },
+            { key: 'L', name: 'نقص الانتباه DSM IV', items: [9, 10, 20, 29, 30, 41, 50, 71, 79], max: 27 },
+            { key: 'M', name: 'فرط الحركة والاندفاعية DSM IV', items: [3, 23, 39, 42, 49, 55, 59, 76, 80], max: 27 },
+            { key: 'N', name: 'مختلط DSM IV', items: [3, 9, 10, 20, 23, 29, 30, 39, 41, 42, 49, 50, 55, 59, 71, 76, 79, 80], max: 54 }
+        ];
+
+        const RESPONSE_LABELS = ['لا', 'نادراً', 'أحياناً', 'دائماً'];
+
+        /* ---------------------------------------------------------
+           3. EXACT 10 NORMATIVE TABLES (VERBATIM)
+           --------------------------------------------------------- */
+        const NORMS = {"M_3_5":{"N":[39,40,41,42,43,44,45,46,47,48,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,78,79,80,81,82,83,84,85,86,87,88,89,90],"M":[39,41,43,44,46,48,49,51,53,54,56,58,60,61,63,65,66,68,70,72,73,75,77,78,80,82,84,85],"L":[40,42,44,46,48,50,52,54,55,57,59,61,63,65,67,69,71,73,75,77,78,80,82,84,86,88,90],"K":[38,39,41,42,44,46,47,49,51,52,54,56,57,59,60,62,64,65,67,69,70,72,74,75,77,79,80,82,83,85,87],"J":[39,44,48,53,58,63,67,72,77,82],"I":[38,41,43,45,47,49,52,54,56,58,60,63,65,67,69,72,74,76,78,80,83,85],"H":[39,40,42,43,44,46,47,49,50,51,53,54,55,57,58,59,61,62,63,65,66,68,69,70,72,73,74,76,77,78,80,81,83,84,85,87,88],"G":[44,50,56,60,66,71,76,82,87,90],"F":[46,52,58,64,70,76,81,87,90],"E":[39,42,44,47,49,52,54,57,59,62,64,67,69,72,74,77,79,82,84,87,89,90],"D":[38,41,43,45,48,50,53,55,57,60,62,65,67,69,72,74,77,79,81,84,86,89,90],"C":[39,41,43,44,46,48,50,51,53,55,56,58,60,61,63,65,66,68,70,72,73,75,77,78,80,82,83,85],"B":[42,44,46,48,49,51,53,55,56,58,60,62,63,65,67,69,71,72,74,76,78,79,81,83,85,86,88,90],"A":[38,40,42,44,46,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,80,82,84,86,88,90]},"M_6_8":{"N":[40,41,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,83,84,85,86,87,88,89,90],"M":[41,43,45,47,48,50,52,54,56,58,59,61,63,65,67,69,71,72,74,76,78,80,82,83,85,87,89,90],"L":[40,41,43,45,46,48,50,51,53,55,56,58,60,61,63,64,66,68,69,71,73,74,76,78,79,81,83,84],"K":[40,42,43,45,47,48,50,52,53,55,57,59,60,62,64,65,67,69,70,72,74,75,77,79,80,82,84,85,87,89,90],"J":[41,46,51,56,60,65,70,74,79,84],"I":[41,43,45,47,50,52,54,57,59,61,63,66,68,70,73,75,77,79,82,84,86,89],"H":[40,41,42,43,45,46,47,48,50,51,52,53,54,56,57,58,59,60,62,63,64,65,67,68,69,70,71,73,74,75,76,77,79,80,81,82,84],"G":[43,48,53,58,63,67,72,77,82,87,90],"F":[45,50,55,59,64,69,73,78,83,88,90],"E":[41,44,47,49,52,55,58,60,63,66,69,71,74,77,79,82,85,88,90],"D":[41,43,46,48,51,53,55,58,60,62,65,67,70,72,74,77,79,81,84,86,89,90],"C":[42,44,46,48,50,51,53,55,57,59,61,63,64,66,68,70,72,74,76,77,79,81,83,85,87,89,90],"B":[40,42,43,44,45,47,48,49,51,52,53,55,56,57,59,60,61,63,64,65,66,68,69,70,72,73,74,76,77,78,80,81,82,84,85,86,87],"A":[40,41,43,45,47,49,50,52,54,56,58,59,61,63,65,67,69,70,72,74,76,78,79,81,83,85,87,88,90]},"M_9_11":{"N":[40,41,42,43,44,45,46,47,48,49,50,50,51,52,53,54,55,56,57,58,59,60,60,61,62,63,64,65,66,67,68,69,70,70,71,72,73,74,75,76,77,78,79,80,80,81,82,83,84,85,86,87,88,89,90],"M":[43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,79,81,83,85,87,89,90],"L":[40,41,43,44,46,47,49,50,52,53,55,56,58,59,61,62,64,65,67,68,70,71,73,74,76,77,79,80],"K":[41,42,44,45,47,49,50,52,54,55,57,58,60,62,63,65,67,68,70,71,73,75,76,78,80,81,83,84,86,88,89],"J":[41,47,52,57,62,67,72,78,83,88],"I":[41,43,45,48,50,52,54,56,58,60,62,65,67,69,71,73,75,77,80,82,84,86],"H":[40,41,42,43,45,46,47,48,49,50,52,53,54,55,56,57,58,60,61,62,63,64,65,67,68,69,70,71,72,73,75,76,77,78,79,80,82],"G":[42,48,53,58,63,68,73,78,83,88,90],"F":[45,49,53,57,61,65,69,73,77,81,85,89,90],"E":[41,44,46,49,52,55,58,60,63,66,69,71,74,77,80,82,85,88,90],"D":[42,45,47,50,53,55,58,61,63,66,68,71,74,76,79,81,84,87,89,90],"C":[43,45,47,49,51,54,56,58,60,62,64,66,68,70,72,74,76,78,80,83,85,87,89,90],"B":[40,41,43,44,45,46,47,48,50,51,52,53,54,56,57,58,59,60,61,63,64,65,66,67,69,70,71,72,73,74,76,77,78,79,80,82,83],"A":[39,41,43,45,46,48,50,52,53,55,57,59,60,62,64,66,68,69,71,73,75,76,78,80,82,83,85,87,89,90]},"M_12_14":{"N":[41,42,43,44,45,46,47,48,49,50,51,52,53,54,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,88,89,90],"M":[43,45,48,50,52,54,57,59,61,63,66,68,70,72,75,77,79,81,84,86,88,90],"L":[41,42,43,45,46,48,49,51,52,54,55,57,58,60,61,63,64,66,67,69,70,72,73,75,76,78,79,81],"K":[42,43,45,47,49,51,52,54,56,58,60,61,63,65,67,69,70,72,74,76,78,79,81,83,85,87,88,90],"J":[42,49,55,61,67,73,79,85,90],"I":[42,45,47,49,51,54,56,58,61,63,65,67,70,72,74,77,79,81,83,86,88,90],"H":[41,42,43,44,46,47,48,49,50,51,53,54,55,56,57,58,60,61,62,63,64,65,67,68,69,70,71,72,74,75,76,77,78,79,81,82,83],"G":[43,47,50,54,58,61,65,69,72,76,80,83,87,90],"F":[45,49,53,57,60,64,68,72,76,80,83,87,90],"E":[40,43,45,48,50,52,55,57,60,62,65,67,70,72,74,77,79,82,84,87,89,90],"D":[44,47,51,54,58,61,65,68,72,75,79,82,86,89,90],"C":[44,47,49,52,54,57,60,62,65,67,70,72,75,78,80,83,85,88,90],"B":[40,41,42,44,45,46,47,48,49,50,51,53,54,55,56,57,58,59,60,62,63,64,65,66,67,68,69,71,72,73,74,75,76,77,78,80,81],"A":[40,42,44,45,47,49,51,52,54,56,58,59,61,63,65,66,68,70,72,73,75,77,78,80,82,84,85,87,89,90]},"M_15_17":{"N":[40,41,43,44,45,46,48,49,50,51,53,54,55,56,58,59,60,61,63,64,65,67,68,69,70,72,73,74,75,77,78,79,80,82,83,84,85,87,88,89,90],"M":[43,46,49,53,56,59,62,65,68,71,74,78,81,84,87,90],"L":[40,42,44,45,47,49,51,52,54,56,57,59,61,62,64,66,67,69,71,72,74,76,77,79,81,83,84,86],"K":[41,44,46,49,51,54,56,59,62,64,67,69,72,74,77,80,82,85,87,90],"J":[43,51,59,67,75,83,90],"I":[42,45,48,51,54,57,61,64,67,70,73,77,80,83,86,89,90],"H":[40,42,43,44,46,47,48,50,51,53,54,55,57,58,59,61,62,64,65,66,68,69,70,72,73,74,76,77,79,80,81,83,84,85,87,88,89],"G":[43,48,53,58,63,68,73,78,83,88,90],"F":[46,50,55,60,65,69,74,79,84,89,90],"E":[40,43,45,48,50,53,55,58,60,63,65,68,70,73,75,78,80,83,85,87,90],"D":[45,48,51,55,58,61,65,68,72,75,78,82,85,88,90],"C":[43,48,52,56,60,64,69,73,77,81,85,90],"B":[40,41,42,44,45,46,47,49,50,51,53,54,55,56,58,59,60,61,63,64,65,67,68,69,70,72,73,74,75,77,78,79,80,82,83,84,86],"A":[40,42,44,46,48,50,52,54,56,58,60,62,64,66,69,71,73,75,77,79,81,83,85,87,89,90]},"F_3_5":{"N":[40,41,43,44,45,47,48,49,50,52,53,54,56,57,58,60,61,62,64,65,66,68,69,70,71,73,74,75,77,78,79,81,82,83,85,86,87,89,90],"M":[40,43,45,47,49,52,54,56,58,61,63,65,67,70,72,74,76,79,81,83,85,88,90],"L":[41,44,46,49,52,54,57,59,62,65,67,70,72,75,78,80,83,85,88,90],"K":[38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,87,89,90],"J":[39,44,49,54,59,64,68,73,78,83],"I":[39,42,45,48,51,54,57,59,62,65,68,71,74,77,80,83,85,88,90],"H":[40,42,43,45,47,49,51,52,54,56,58,59,61,63,65,67,68,70,72,74,75,77,79,81,83,84,86,88,90],"G":[44,49,55,60,65,71,76,82,87,90],"F":[46,52,59,65,71,78,84,90],"E":[41,43,46,48,50,53,55,57,60,62,64,67,69,71,74,76,78,81,83,85,88,90],"D":[38,40,42,45,47,49,51,53,55,57,59,61,64,66,68,70,72,74,76,78,80,83,85,87,89],"C":[41,43,45,48,50,52,55,57,59,62,64,67,69,71,74,76,78,81,83,85,88,90],"B":[44,46,48,50,52,55,57,59,61,63,66,68,70,72,74,76,79,81,83,85,87,90],"A":[39,41,43,46,48,50,52,55,57,59,62,64,66,68,71,73,75,78,80,82,85,87,89,90]},"F_6_8":{"N":[42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90],"M":[43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,90],"L":[42,44,46,48,50,51,53,55,57,59,61,63,65,67,69,71,72,74,76,78,80,82,84,86,88,90],"K":[41,43,45,47,49,50,52,54,56,58,60,62,64,66,67,69,71,73,75,77,79,81,83,84,86,88,90],"J":[41,47,52,57,62,68,73,78,84,89],"I":[42,45,47,50,52,55,57,60,62,65,67,70,72,75,77,80,82,85,88,90],"H":[42,43,45,46,48,49,50,52,53,55,56,57,59,60,62,63,64,66,67,69,70,72,73,74,76,77,79,80,81,83,84,86,87,89,90],"G":[43,47,51,56,60,64,69,73,77,82,86,90],"F":[45,51,57,63,69,74,80,86,90],"E":[40,43,46,48,51,54,56,59,61,64,67,69,72,74,77,80,82,85,87,90],"D":[40,42,45,48,50,53,55,58,61,63,66,68,71,74,76,79,81,84,87,89,90],"C":[44,46,48,50,52,54,56,58,60,63,65,67,69,71,73,75,77,79,81,84,86,88,90],"B":[43,44,46,48,49,51,52,54,55,57,59,60,62,63,65,67,68,70,71,73,75,76,78,79,81,82,84,86,87,89,90],"A":[40,42,44,46,48,50,52,54,56,58,60,62,65,67,69,71,73,75,77,79,81,83,85,87,89,90]},"F_9_11":{"N":[42,43,45,46,47,49,50,51,53,54,55,57,58,59,61,62,64,65,66,68,69,70,72,73,74,76,77,78,80,81,82,84,85,87,88,89,90],"M":[43,46,49,51,54,57,60,63,66,69,71,74,77,80,83,86,89,90],"L":[42,44,47,49,51,53,55,57,60,62,64,66,68,71,73,75,77,79,81,84,86,88,90],"K":[42,44,46,49,51,53,56,58,60,62,65,67,69,72,74,76,78,81,83,85,88,90],"J":[42,48,54,60,65,71,77,82,88,90],"I":[43,46,49,52,55,59,62,65,68,71,74,78,81,84,87,90],"H":[42,44,45,47,49,50,52,54,55,57,59,60,62,64,65,67,69,70,72,74,75,77,79,80,82,84,85,87,89,90],"G":[43,47,52,56,60,65,69,74,78,83,87,90],"F":[45,50,55,59,64,69,74,79,84,88,90],"E":[40,43,45,48,51,53,56,59,61,64,67,69,72,75,77,80,83,85,88,90],"D":[42,45,48,51,53,56,59,62,65,68,70,73,76,79,82,85,87,90],"C":[44,47,51,54,58,61,65,68,72,75,79,82,86,89,90],"B":[43,44,46,48,49,51,52,54,56,57,59,60,62,64,65,67,69,70,72,73,75,77,78,80,81,83,85,86,88,89,90],"A":[41,43,45,47,49,50,52,54,56,58,60,62,64,66,68,70,72,74,75,77,79,81,83,85,87,89,90]},"F_12_14":{"N":[42,44,45,47,48,50,51,52,54,55,57,58,60,61,63,64,66,67,69,70,72,73,75,76,78,79,81,82,84,85,87,88,90],"M":[44,47,50,53,56,59,62,65,68,71,74,78,81,84,87,90],"L":[43,45,47,49,52,54,56,58,60,63,65,67,69,71,73,76,78,80,82,84,87,89,90],"K":[42,44,47,49,52,54,57,59,62,64,67,69,72,74,77,80,82,85,87,90],"J":[42,48,54,60,66,72,78,84,90],"I":[43,46,50,54,57,61,64,68,72,75,79,82,86,90],"H":[42,44,46,47,49,51,53,54,56,58,59,61,63,65,66,68,70,71,73,75,76,78,80,82,83,85,87,88,90],"G":[43,47,51,55,59,63,67,71,75,80,84,88,90],"F":[45,50,55,60,65,70,74,79,84,89,90],"E":[40,42,44,47,49,52,54,57,59,61,64,66,69,71,73,76,78,81,83,86,88,90],"D":[42,46,49,53,56,60,63,66,70,73,77,80,84,87,90],"C":[44,49,53,58,62,67,71,76,80,85,89,90],"B":[43,45,46,48,49,51,53,54,56,57,59,60,62,63,65,67,68,70,71,73,74,76,77,79,80,82,84,85,87,88,90],"A":[40,42,44,46,49,51,53,55,57,59,61,63,65,67,70,72,74,76,78,80,82,84,86,88,90]},"F_15_17":{"N":[42,43,45,46,48,49,51,52,54,55,57,58,60,61,63,64,66,67,69,70,72,73,75,76,78,79,81,82,84,85,87,88,90],"M":[43,47,51,55,58,62,66,70,74,78,82,85,89,90],"L":[43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,90],"K":[42,45,47,49,52,54,56,59,61,63,66,68,71,73,75,78,80,82,85,87,89,90],"J":[43,48,54,60,65,71,77,82,88,90],"I":[43,46,50,53,57,60,64,68,71,75,78,82,85,89,90],"H":[42,44,45,47,49,50,52,53,55,57,58,60,61,63,65,66,68,70,71,73,74,76,78,79,81,83,84,86,87,89,90],"G":[42,46,50,54,58,63,67,71,75,79,83,88,90],"F":[45,51,56,62,67,73,78,84,89,90],"E":[40,42,44,47,49,51,54,56,58,60,63,65,67,70,72,74,76,79,81,83,86,88],"D":[43,47,50,53,56,59,62,66,69,72,75,78,82,85,88,90],"C":[44,49,53,58,62,67,72,76,81,85,90],"B":[43,44,46,47,49,50,52,53,55,57,58,60,61,63,64,66,68,69,71,72,74,75,77,78,80,82,83,85,86,88,89,90],"A":[41,43,45,47,49,50,52,54,56,58,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,90]}};
+
+        /* ---------------------------------------------------------
+           4. CORE SCORING FUNCTIONS
+           --------------------------------------------------------- */
+        function getAgeGroup(age) {
+            const n = Number(age);
+            if (isNaN(n) || n < 3 || n > 17) return null;
+            if (n <= 5) return '3_5';
+            if (n <= 8) return '6_8';
+            if (n <= 11) return '9_11';
+            if (n <= 14) return '12_14';
+            return '15_17';
+        }
+
+        function getAgeGroupLabel(ageGroup) {
+            const map = {
+                '3_5': '3 إلى 5 سنوات',
+                '6_8': '6 إلى 8 سنوات',
+                '9_11': '9 إلى 11 سنة',
+                '12_14': '12 إلى 14 سنة',
+                '15_17': '15 إلى 17 سنة'
+            };
+            return map[ageGroup] || '';
+        }
+
+        function getTScore(tableKey, subKey, raw) {
+            const arr = NORMS[tableKey][subKey];
+            return raw >= arr.length ? 90 : arr[raw];
+        }
+
+        function classifyT(t) {
+            if (t < 30) {
+                return { interp: 'أقل من المتوسط بدرجة كبيرة جداً', adhd: 'لا يوجد اضطراب ADHD', note: 'لا يعبر عن وجود مشكلة', tier: 'norm', cls: 'sev-norm', color: '#15803D' };
+            }
+            if (t <= 34) {
+                return { interp: 'أقل من المتوسط بدرجة كبيرة', adhd: 'لا يوجد اضطراب ADHD', note: 'لا يعبر عن وجود مشكلة', tier: 'norm', cls: 'sev-norm', color: '#15803D' };
+            }
+            if (t <= 39) {
+                return { interp: 'أقل من المتوسط', adhd: 'لا يوجد اضطراب ADHD', note: 'لا يعبر عن وجود مشكلة', tier: 'norm', cls: 'sev-norm', color: '#15803D' };
+            }
+            if (t <= 44) {
+                return { interp: 'أقل من المتوسط بدرجة طفيفة', adhd: 'لا يوجد اضطراب ADHD', note: 'لا يعبر عن وجود مشكلة', tier: 'norm', cls: 'sev-norm', color: '#15803D' };
+            }
+            if (t <= 55) {
+                return { interp: 'متوسط (طبيعي)', adhd: 'لا يوجد اضطراب ADHD', note: 'لا يعبر عن وجود مشكلة', tier: 'norm', cls: 'sev-norm', color: '#15803D' };
+            }
+            if (t <= 60) {
+                return { interp: 'فوق المتوسط بدرجة طفيفة', adhd: 'ADHD (بدرجة بسيطة)', note: 'يعبر عن وجود مشكلة', tier: 'mild', cls: 'sev-mild', color: '#B45309' };
+            }
+            if (t <= 65) {
+                return { interp: 'فوق المتوسط', adhd: 'ADHD (بدرجة متوسطة)', note: 'يعبر عن وجود مشكلة', tier: 'mod', cls: 'sev-mod', color: '#C2410C' };
+            }
+            if (t <= 70) {
+                return { interp: 'فوق المتوسط بدرجة كبيرة', adhd: 'ADHD (بدرجة مرتفعة)', note: 'يعبر عن وجود مشكلة', tier: 'high', cls: 'sev-high', color: '#B91C1C' };
+            }
+            return { interp: 'فوق المتوسط بدرجة كبيرة جداً', adhd: 'ADHD (بدرجة مرتفعة جداً)', note: 'يعبر عن وجود مشكلة', tier: 'vhigh', cls: 'sev-vhigh', color: '#7F1D1D' };
+        }
+
+        /* ---------------------------------------------------------
+           5. APPLICATION STATE & INIT
+           --------------------------------------------------------- */
+        const CASES_KEY = 'conners_cprs_rl_cases_amr_elgamal_v1';
+        const SALAWAT_KEY = 'conners_salawat_counter_v1';
+
+        const state = {
+            step: 1,
+            gender: '',        // 'M' | 'F'
+            viewMode: 'pages', // 'pages' | 'all'
+            currentPage: 0,    // 0..7 (10 items each)
+            indexOpen: false,
+            scores: {},        // { 1: 0..3, ..., 80: 0..3 }
+            manualNotes: false
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            loadSalawat();
+            updateSavedCount();
+            goToStep(1);
+        });
+
+        function loadSalawat() {
+            const c = parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0;
+            document.getElementById('salawat-counter').textContent = c;
+        }
+
+        function incrementSalawat() {
+            const c = (parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0) + 1;
+            localStorage.setItem(SALAWAT_KEY, String(c));
+            document.getElementById('salawat-counter').textContent = c;
+            showToast('اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آل محمد', '#1E3A5F');
+        }
+
+        function showToast(msg, bg = '#0F172A') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.style.background = bg;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+
+        /* ---------------------------------------------------------
+           6. STEP 1: GENDER, AGE & NORM PREVIEW
+           --------------------------------------------------------- */
+        function setGender(g) {
+            state.gender = g;
+            document.getElementById('gender-M').className = g === 'M' ? 'gender-btn selected' : 'gender-btn';
+            document.getElementById('gender-F').className = g === 'F' ? 'gender-btn selected' : 'gender-btn';
+            updateNormPreview();
+        }
+
+        function getActiveTableInfo() {
+            const ageVal = document.getElementById('case-age').value.trim();
+            const ageGroup = getAgeGroup(ageVal);
+            if (!ageVal || !ageGroup || !state.gender) return null;
+            const gLabel = state.gender === 'M' ? 'الذكور' : 'الإناث';
+            return {
+                tableKey: `${state.gender}_${ageGroup}`,
+                ageNum: Number(ageVal),
+                genderLabel: state.gender === 'M' ? 'ذكر' : 'أنثى',
+                normLabel: `${gLabel}: ${getAgeGroupLabel(ageGroup)}`
+            };
+        }
+
+        function updateNormPreview() {
+            const box = document.getElementById('norm-preview-box');
+            const ageVal = document.getElementById('case-age').value.trim();
+
+            if (!ageVal && !state.gender) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const ageNum = Number(ageVal);
+            if (ageVal && (isNaN(ageNum) || ageNum < 3 || ageNum > 17)) {
+                box.className = 'norm-badge-box norm-err';
+                box.textContent = 'تنبيه: العمر المدخل خارج مدى المقياس (يجب أن يكون العمر بين 3 و 17 سنة لاختيار الجدول المعياري الصحيح).';
+                box.classList.remove('hidden');
+                return;
+            }
+
+            const info = getActiveTableInfo();
+            if (info) {
+                box.className = 'norm-badge-box norm-ok';
+                box.textContent = `الجدول المعياري المحدد تلقائياً: ${info.normLabel}`;
+                box.classList.remove('hidden');
+            } else {
+                box.className = 'norm-badge-box norm-err';
+                box.textContent = 'يرجى تحديد كل من العمر (3–17) والجنس (ذكر / أنثى) لاختيار الجدول المعياري.';
+                box.classList.remove('hidden');
+            }
+        }
+
+        function startAssessment() {
+            const info = getActiveTableInfo();
+            if (!info) {
+                updateNormPreview();
+                showToast('يرجى إدخال العمر (من 3 إلى 17) واختيار الجنس أولاً', '#B91C1C');
+                return;
+            }
+            goToStep(2);
+        }
+
+        /* ---------------------------------------------------------
+           7. STEPPER NAVIGATION & VALIDATION
+           --------------------------------------------------------- */
+        function goToStep(stepNum) {
+            if (stepNum > 1 && !getActiveTableInfo()) {
+                updateNormPreview();
+                showToast('يرجى إدخال العمر (3–17) والجنس قبل الانتقال', '#B91C1C');
+                return;
+            }
+
+            if (stepNum === 3) {
+                const missing = getMissingItems();
+                if (missing.length > 0) {
+                    goToStep(2);
+                    showMissingBanner(missing);
+                    return;
+                }
+            }
+
+            state.step = stepNum;
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+                document.getElementById(`stepper-${n}`).classList.toggle('active', n === stepNum);
+            });
+
+            if (stepNum === 2) renderStep2();
+            if (stepNum === 3) renderReport();
+            window.scrollTo(0, 0);
+        }
+
+        function getMissingItems() {
+            const missing = [];
+            for (let i = 1; i <= 80; i++) {
+                if (state.scores[i] === undefined) missing.push(i);
+            }
+            return missing;
+        }
+
+        function showMissingBanner(missing) {
+            const b = document.getElementById('missing-banner');
+            const preview = missing.slice(0, 10).join('، ') + (missing.length > 10 ? ' ...' : '');
+            document.getElementById('missing-banner-text').textContent =
+                `يرجى الإجابة عن جميع البنود الـ 80 قبل عرض التقرير (متبقي ${missing.length} بنداً: رقم ${preview}).`;
+            b.classList.remove('hidden');
+        }
+
+        function jumpToFirstMissing() {
+            const missing = getMissingItems();
+            if (!missing.length) return;
+            const firstId = missing[0];
+            state.currentPage = Math.floor((firstId - 1) / 10);
+            document.getElementById('missing-banner').classList.add('hidden');
+            renderStep2();
+            const el = document.getElementById(`item-card-${firstId}`);
+            if (el) el.scrollIntoView();
+        }
+
+        /* ---------------------------------------------------------
+           8. STEP 2: RENDER 80 ITEMS
+           --------------------------------------------------------- */
+        function setViewMode(vm) {
+            state.viewMode = vm;
+            document.getElementById('mode-pages').classList.toggle('active', vm === 'pages');
+            document.getElementById('mode-all').classList.toggle('active', vm === 'all');
+            renderStep2();
+        }
+
+        function toggleIndex80() {
+            state.indexOpen = !state.indexOpen;
+            document.getElementById('index-grid-80').classList.toggle('hidden', !state.indexOpen);
+        }
+
+        function selectPage(pIdx) {
+            state.currentPage = pIdx;
+            renderStep2();
+            window.scrollTo(0, 0);
+        }
+
+        function jumpToItem(id) {
+            state.currentPage = Math.floor((id - 1) / 10);
+            renderStep2();
+            const el = document.getElementById(`item-card-${id}`);
+            if (el) el.scrollIntoView();
+        }
+
+        function renderStep2() {
+            const answeredCount = Object.keys(state.scores).length;
+            document.getElementById('ans-count-txt').textContent = answeredCount;
+            document.getElementById('step2-progress-fill').style.width = `${(answeredCount / 80) * 100}%`;
+
+            if (answeredCount === 80) {
+                document.getElementById('missing-banner').classList.add('hidden');
+            }
+
+            // 8 Page Tabs
+            const pageTabsEl = document.getElementById('page-tabs-row');
+            if (state.viewMode === 'pages') {
+                pageTabsEl.classList.remove('hidden');
+                pageTabsEl.innerHTML = Array.from({ length: 8 }, (_, p) => {
+                    const start = p * 10 + 1;
+                    const end = start + 9;
+                    let done = 0;
+                    for (let i = start; i <= end; i++) if (state.scores[i] !== undefined) done++;
+                    const isDone = done === 10;
+                    const isAct = p === state.currentPage;
+                    return `<button type="button" class="page-tab-btn ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectPage(${p})">${start}–${end}${isDone ? ' ✓' : ''}</button>`;
+                }).join('');
+                document.getElementById('page-status-txt').textContent = `الصفحة ${state.currentPage + 1} من 8 (البنود ${state.currentPage * 10 + 1} – ${state.currentPage * 10 + 10})`;
+            } else {
+                pageTabsEl.classList.add('hidden');
+                document.getElementById('page-status-txt').textContent = 'عرض الكل (80 بنداً)';
+            }
+
+            // Index 1–80
+            document.getElementById('index-grid-80').innerHTML = ITEMS_80.map((_, idx) => {
+                const id = idx + 1;
+                const isAns = state.scores[id] !== undefined;
+                return `<button type="button" class="idx-btn ${isAns ? 'answered' : ''}" onclick="jumpToItem(${id})">${id}</button>`;
+            }).join('');
+
+            // Render Items
+            const startIdx = state.viewMode === 'pages' ? state.currentPage * 10 : 0;
+            const endIdx = state.viewMode === 'pages' ? startIdx + 10 : 80;
+            const area = document.getElementById('items-render-area');
+            let html = '';
+
+            for (let idx = startIdx; idx < endIdx; idx++) {
+                const id = idx + 1;
+                const selected = state.scores[id];
+                const isAns = selected !== undefined;
+                html += `
+                    <div id="item-card-${id}" class="item-card ${isAns ? 'answered-card' : ''}">
+                        <div class="item-top">
+                            <span class="item-num">${id}</span>
+                            <div class="item-text">${escapeHtml(ITEMS_80[idx])}</div>
+                        </div>
+                        <div class="ans-4-grid">
+                            ${[0, 1, 2, 3].map(val => `
+                                <button type="button" class="ans-btn ${selected === val ? 'selected' : ''}" onclick="selectAnswer(${id}, ${val})">
+                                    <span>${val}</span>
+                                    <span>${RESPONSE_LABELS[val]}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            area.innerHTML = html;
+
+            // Bottom Nav
+            document.getElementById('btn-prev-page').disabled = state.viewMode === 'all' || state.currentPage === 0;
+            document.getElementById('btn-next-page').textContent =
+                (state.viewMode === 'all' || state.currentPage === 7)
+                    ? 'عرض التقرير الإكلينيكي الشامل ←'
+                    : 'الصفحة التالية ←';
+        }
+
+        function selectAnswer(id, val) {
+            state.scores[id] = val;
+            state.manualNotes = false;
+            renderStep2();
+        }
+
+        function prevPage() {
+            if (state.viewMode === 'pages' && state.currentPage > 0) {
+                state.currentPage--;
+                renderStep2();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function nextPage() {
+            if (state.viewMode === 'pages' && state.currentPage < 7) {
+                state.currentPage++;
+                renderStep2();
+                window.scrollTo(0, 0);
+            } else {
+                goToStep(3);
+            }
+        }
+
+        /* ---------------------------------------------------------
+           9. COMPUTE FULL RESULTS & RENDER STEP 3 REPORT
+           --------------------------------------------------------- */
+        function computeFullResults() {
+            const normInfo = getActiveTableInfo();
+            const subResults = SUBSCALES.map(sub => {
+                const raw = sub.items.reduce((s, id) => s + (Number(state.scores[id]) || 0), 0);
+                const t = getTScore(normInfo.tableKey, sub.key, raw);
+                const cls = classifyT(t);
+                return { ...sub, raw, t, cls };
+            });
+
+            const byKey = {};
+            subResults.forEach(r => { byKey[r.key] = r; });
+
+            const elevated = subResults.filter(r => r.t >= 56).sort((a, b) => b.t - a.t);
+            const normal = subResults.filter(r => r.t < 56);
+
+            const dist = {
+                norm: subResults.filter(r => r.cls.tier === 'norm').length,
+                mild: subResults.filter(r => r.cls.tier === 'mild').length,
+                mod: subResults.filter(r => r.cls.tier === 'mod').length,
+                high: subResults.filter(r => r.cls.tier === 'high').length,
+                vhigh: subResults.filter(r => r.cls.tier === 'vhigh').length
+            };
+
+            // Items scored 3 (دائماً) with associated subscale keys
+            const high3Items = [];
+            for (let id = 1; id <= 80; id++) {
+                if (state.scores[id] === 3) {
+                    const tags = SUBSCALES.filter(s => s.items.includes(id)).map(s => s.key);
+                    high3Items.push({ id, text: ITEMS_80[id - 1], tags });
+                }
+            }
+
+            return { normInfo, subResults, byKey, elevated, normal, dist, high3Items };
+        }
+
+        function getCaseInfo() {
+            const normInfo = getActiveTableInfo();
+            return {
+                name: document.getElementById('case-name').value.trim() || 'غير محدد',
+                age: normInfo ? `${normInfo.ageNum} سنوات` : 'غير محدد',
+                ageRaw: normInfo ? normInfo.ageNum : '',
+                gender: normInfo ? normInfo.genderLabel : 'غير محدد',
+                genderCode: state.gender,
+                normLabel: normInfo ? normInfo.normLabel : 'غير محدد',
+                grade: document.getElementById('case-grade').value.trim() || 'غير محدد',
+                rater: document.getElementById('case-rater').value || 'ولي الأمر',
+                examiner: document.getElementById('case-examiner').value.trim() || 'أخصائي التخاطب عمرو الجمل',
+                date: document.getElementById('case-date').value || new Date().toISOString().split('T')[0]
+            };
+        }
+
+        function renderReport() {
+            const info = getCaseInfo();
+            const res = computeFullResults();
+
+            // 1) Meta Grid
+            document.getElementById('rep-meta-grid').innerHTML = `
+                <div class="meta-item"><span>اسم الطفل / الحالة</span><strong>${escapeHtml(info.name)}</strong></div>
+                <div class="meta-item"><span>العمر / الجنس</span><strong>${escapeHtml(info.age)} — ${escapeHtml(info.gender)}</strong></div>
+                <div class="meta-item"><span>الجدول المعياري المستخدم</span><strong style="color:var(--primary);">${escapeHtml(info.normLabel)}</strong></div>
+                <div class="meta-item"><span>الصف / المدرسة</span><strong>${escapeHtml(info.grade)}</strong></div>
+                <div class="meta-item"><span>القائم بالتقدير</span><strong>${escapeHtml(info.rater)}</strong></div>
+                <div class="meta-item"><span>الفاحص</span><strong>${escapeHtml(info.examiner)}</strong></div>
+                <div class="meta-item"><span>تاريخ التطبيق</span><strong>${escapeHtml(info.date)}</strong></div>
+                <div class="meta-item"><span>عدد البنود</span><strong>80 بنداً (مكتمل)</strong></div>
+            `;
+
+            // 2) 4 KPI Cards
+            const H = res.byKey.H;
+            const N = res.byKey.N;
+            const K = res.byKey.K;
+            document.getElementById('rep-kpi-grid').innerHTML = `
+                <div class="kpi-card">
+                    <div class="kpi-label">دليل فرط الحركة ونقص الانتباه (H)</div>
+                    <div class="kpi-val" style="color:${H.cls.color};">T = ${H.t}</div>
+                    <span class="sev-pill ${H.cls.cls}">${H.cls.adhd}</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">مختلط DSM-IV (N)</div>
+                    <div class="kpi-val" style="color:${N.cls.color};">T = ${N.t}</div>
+                    <span class="sev-pill ${N.cls.cls}">${N.cls.adhd}</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">المؤشر العام (K)</div>
+                    <div class="kpi-val" style="color:${K.cls.color};">T = ${K.t}</div>
+                    <span class="sev-pill ${K.cls.cls}">${K.cls.adhd}</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">المقاييس المرتفعة (T ≥ 56)</div>
+                    <div class="kpi-val" style="color:${res.elevated.length > 0 ? '#B91C1C' : '#15803D'};">${res.elevated.length} / 14</div>
+                    <span class="sev-pill ${res.elevated.length > 0 ? 'sev-high' : 'sev-norm'}">${res.elevated.length > 0 ? 'توجد مقاييس مرتفعة' : 'جميعها ضمن الطبيعي'}</span>
+                </div>
+            `;
+
+            // 3) Official 14-Subscale Table (A–N)
+            document.getElementById('scores-14-tbody').innerHTML = res.subResults.map(r => `
+                <tr>
+                    <td style="font-weight:700; color:var(--primary);">${r.key}</td>
+                    <td class="text-right" style="font-weight:700;">${r.name}</td>
+                    <td><strong>${r.raw}</strong> / ${r.max}</td>
+                    <td style="font-weight:700; color:${r.cls.color}; font-size:13.5px;">${r.t}</td>
+                    <td class="text-right">${r.cls.interp}</td>
+                    <td><span class="sev-pill ${r.cls.cls}">${r.cls.adhd}</span></td>
+                </tr>
+            `).join('');
+
+            // 4) Chart 1: 14-Scale T-Score Profile (Pure HTML/CSS, 30..90)
+            document.getElementById('chart-14-profile').innerHTML = res.subResults.map(r => {
+                const clamped = Math.max(30, Math.min(90, r.t));
+                const wPct = (((clamped - 30) / 60) * 100).toFixed(1);
+                return `
+                    <div class="prof-row">
+                        <div class="prof-head">
+                            <span class="prof-name">${r.key} — ${r.name}</span>
+                            <span class="prof-t" style="color:${r.cls.color};">T = ${r.t}</span>
+                        </div>
+                        <div class="t-track">
+                            <div class="t-fill" style="width:${wPct}%; background:${r.cls.color};"></div>
+                            <div class="t-mark t-mark-56" title="حد الارتفاع 56"></div>
+                            <div class="t-mark t-mark-70" title="ارتفاع شديد 70"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 5) Chart 2: DSM-IV Axes (L, M, N) & Key Indices (H, K)
+            const keyList = [res.byKey.L, res.byKey.M, res.byKey.N, res.byKey.H, res.byKey.K];
+            document.getElementById('chart-dsm-indices').innerHTML = keyList.map(r => {
+                const clamped = Math.max(30, Math.min(90, r.t));
+                const wPct = (((clamped - 30) / 60) * 100).toFixed(1);
+                return `
+                    <div class="dsm-card">
+                        <div class="prof-head" style="margin-bottom:6px;">
+                            <span class="prof-name">${r.key} — ${r.name} (خام: ${r.raw}/${r.max})</span>
+                            <span>
+                                <strong style="color:${r.cls.color}; margin-left:6px;">T = ${r.t}</strong>
+                                <span class="sev-pill ${r.cls.cls}">${r.cls.adhd}</span>
+                            </span>
+                        </div>
+                        <div class="t-track">
+                            <div class="t-fill" style="width:${wPct}%; background:${r.cls.color};"></div>
+                            <div class="t-mark t-mark-56"></div>
+                            <div class="t-mark t-mark-70"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 6) Chart 3: Severity Distribution (5 Cards)
+            document.getElementById('chart-severity-dist').innerHTML = `
+                <div class="dist-box sev-norm"><span class="dist-count">${res.dist.norm}</span>طبيعي (≤ 55)</div>
+                <div class="dist-box sev-mild"><span class="dist-count">${res.dist.mild}</span>بسيط (56–60)</div>
+                <div class="dist-box sev-mod"><span class="dist-count">${res.dist.mod}</span>متوسط (61–65)</div>
+                <div class="dist-box sev-high"><span class="dist-count">${res.dist.high}</span>مرتفع (66–70)</div>
+                <div class="dist-box sev-vhigh"><span class="dist-count">${res.dist.vhigh}</span>مرتفع جداً (&gt; 70)</div>
+            `;
+
+            // 7) High Frequency Behaviors (Score = 3)
+            document.getElementById('high3-count-badge').textContent = `${res.high3Items.length} بند`;
+            const h3El = document.getElementById('high3-list');
+            h3El.innerHTML = res.high3Items.length
+                ? res.high3Items.map(it => `
+                    <div class="high3-item">
+                        <span><strong>${it.id}.</strong> ${escapeHtml(it.text)}</span>
+                        <span class="high3-tags">${it.tags.join('، ')}</span>
+                    </div>
+                `).join('')
+                : `<div style="grid-column:1/-1; text-align:center; padding:12px; background:var(--sev-norm-bg); border:1px solid var(--sev-norm-bd); border-radius:10px; color:var(--sev-norm); font-size:13px; font-weight:700;">لم تُسجّل أي بنود بدرجة (3 = دائماً) في هذا التقييم.</div>`;
+
+            // 8) Auto Clinical Notes & Recommendations
+            const notesInput = document.getElementById('clinical-notes-input');
+            if (!state.manualNotes || !notesInput.value.trim()) {
+                notesInput.value = generateClinicalNotes(info, res);
+            }
+            syncPrintNotes();
+
+            // 9) Optional Appendix 1: Raw Score Breakdown (A–N)
+            document.getElementById('appendix-raw-tbody').innerHTML = res.subResults.map(r => {
+                const breakdown = r.items.map(id => `${id}:${state.scores[id]}`).join(' | ');
+                return `
+                    <tr>
+                        <td style="font-weight:700; color:var(--primary);">${r.key}</td>
+                        <td class="text-right" style="font-weight:700;">${r.name}</td>
+                        <td class="text-right" style="direction:ltr; text-align:right; font-family:monospace; font-size:11px;">${breakdown}</td>
+                        <td style="font-weight:700;">${r.raw} / ${r.max}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 10) Optional Appendix 2: All 80 Responses
+            document.getElementById('appendix-80-tbody').innerHTML = ITEMS_80.map((txt, idx) => {
+                const id = idx + 1;
+                const sc = state.scores[id];
+                return `
+                    <tr style="${sc === 3 ? 'background:#FEF2F2;' : ''}">
+                        <td style="font-weight:700;">${id}</td>
+                        <td class="text-right">${escapeHtml(txt)}</td>
+                        <td style="font-weight:700;">${RESPONSE_LABELS[sc]}</td>
+                        <td style="font-weight:700;">${sc}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 11) Signature info
+            document.getElementById('sig-examiner').textContent = info.examiner;
+            document.getElementById('sig-date').textContent = info.date;
+        }
+
+        function generateClinicalNotes(info, res) {
+            const L = res.byKey.L, M = res.byKey.M, N = res.byKey.N;
+            let dsmPattern = 'ضمن المدى الطبيعي (لا توجد مؤشرات دالة على اضطراب ADHD)';
+            if (N.t >= 56 || (L.t >= 56 && M.t >= 56)) {
+                dsmPattern = 'النمط المختلط (ارتفاع في نقص الانتباه وفرط الحركة والاندفاعية)';
+            } else if (L.t >= 56) {
+                dsmPattern = 'نمط نقص الانتباه السائد (ارتفاع في محور L)';
+            } else if (M.t >= 56) {
+                dsmPattern = 'نمط فرط الحركة والاندفاعية السائد (ارتفاع في محور M)';
+            }
+
+            const companions = ['A', 'D', 'E', 'F', 'G', 'J']
+                .map(k => res.byKey[k])
+                .filter(r => r.t >= 56);
+
+            const lines = [];
+            lines.push(`ملخص التحليل الإكلينيكي:`);
+            lines.push(`بتطبيق مقياس كونرز لاضطراب فرط الحركة وتشتت الانتباه — قائمة الوالدين (CPRS-R:L) على الحالة (${info.name}) البالغ من العمر (${info.age}) وفق الجدول المعياري (${info.normLabel}) بتاريخ (${info.date}):`);
+            lines.push(`• النمط السائد وفق محاور DSM-IV: ${dsmPattern}.`);
+
+            if (res.elevated.length > 0) {
+                lines.push(`• المقاييس الفرعية المرتفعة (T ≥ 56) مرتّبة حسب الشدة (${res.elevated.length} من 14):`);
+                res.elevated.forEach(r => {
+                    lines.push(`  - (${r.key}) ${r.name}: الدرجة التائية T = ${r.t} — ${r.cls.adhd} (${r.cls.interp}).`);
+                });
+            } else {
+                lines.push(`• جميع المقاييس الفرعية الـ 14 تقع ضمن المدى الطبيعي (T ≤ 55) ولا تعبّر عن وجود مشكلة إكلينيكية.`);
+            }
+
+            if (res.normal.length > 0 && res.elevated.length > 0) {
+                lines.push(`• المقاييس الواقعة ضمن المدى الطبيعي: ${res.normal.map(r => `${r.key} (${r.name})`).join('، ')}.`);
+            }
+
+            if (companions.length > 0) {
+                lines.push(`• الأعراض والمشكلات المصاحبة المرصودة: ${companions.map(c => `${c.name} (T=${c.t})`).join('، ')}.`);
+            }
+
+            lines.push('');
+            lines.push(`التوصيات العملية للأسرة والمدرسة والأخصائي:`);
+            let n = 1;
+            if (res.elevated.length === 0) {
+                lines.push(`${n++}. الاستمرار في توفير بيئة أسرية ومدرسية منظمة وداعمة وتعزيز السلوكيات الإيجابية والانتباه.`);
+            } else {
+                lines.push(`${n++}. للأسرة: وضع روتين يومي ثابت وواضح، تقسيم المهام والواجبات إلى فترات قصيرة مع فترات راحة، واعتماد التعزيز الإيجابي الفوري بدلاً من العقاب.`);
+                lines.push(`${n++}. للمدرسة: إجلاس الطفل في الصفوف الأمامية بعيداً عن المشتتات، وإعطاء تعليمات قصيرة ومباشرة، مع متابعة تواصلية مستمرة بين المعلم وولي الأمر.`);
+                if (L.t >= 56 || res.byKey.B.t >= 56) {
+                    lines.push(`${n++}. للأخصائي (الانتباه والمهارات المعرفية): تطبيق برنامج تدريبي لتنمية الانتباه والذاكرة العاملة وتنظيم المهام والواجبات.`);
+                }
+                if (M.t >= 56 || res.byKey.C.t >= 56 || res.byKey.A.t >= 56) {
+                    lines.push(`${n++}. للأخصائي (السلوك والاندفاعية): إعداد خطة تعديل سلوك فردية لتدريب الطفل على ضبط النفس وانتظار الدور وتقليل العناد والاندفاعية.`);
+                }
+                if (companions.some(c => ['D', 'G', 'J'].includes(c.key))) {
+                    lines.push(`${n++}. الجانب الانفعالي والنفسي: تقديم دعم نفسي لتخفيف مظاهر القلق أو الحساسية الانفعالية أو الشكاوى النفس-جسمية المصاحبة.`);
+                }
+            }
+            lines.push(`${n++}. تنويه مهني: يُعد هذا المقياس أداة فرز ومساعدة تشخيصية لجمع تقديرات الوالدين، ولا يغني عن التقييم الطبي والنفسي الشامل وتطبيق قائمة المعلمين للوصول إلى التشخيص النهائي.`);
+            return lines.join('\n');
+        }
+
+        function regenerateAutoNotes() {
+            const info = getCaseInfo();
+            const res = computeFullResults();
+            state.manualNotes = false;
+            document.getElementById('clinical-notes-input').value = generateClinicalNotes(info, res);
+            syncPrintNotes();
+            showToast('تمت إعادة توليد الملاحظات التلقائية', '#1E3A5F');
+        }
+
+        function syncPrintNotes() {
+            document.getElementById('clinical-notes-print').textContent =
+                document.getElementById('clinical-notes-input').value;
+        }
+
+        function toggleOptionalSection(id, show) {
+            document.getElementById(id).classList.toggle('hidden', !show);
+        }
+
+        function printFinalReport() {
+            syncPrintNotes();
+            window.print();
+        }
+
+        /* ---------------------------------------------------------
+           10. SAVED CASES (localStorage) & DEMO / RESET
+           --------------------------------------------------------- */
+        function getSavedCases() {
+            try { return JSON.parse(localStorage.getItem(CASES_KEY) || '[]'); }
+            catch { return []; }
+        }
+
+        function updateSavedCount() {
+            document.getElementById('saved-count-badge').textContent = getSavedCases().length;
+        }
+
+        function saveCurrentCase() {
+            const info = getCaseInfo();
+            const res = computeFullResults();
+            const list = getSavedCases();
+
+            list.unshift({
+                id: Date.now(),
+                info,
+                scores: { ...state.scores },
+                notes: document.getElementById('clinical-notes-input').value,
+                hT: res.byKey.H.t,
+                nT: res.byKey.N.t,
+                elevCount: res.elevated.length
+            });
+
+            localStorage.setItem(CASES_KEY, JSON.stringify(list));
+            updateSavedCount();
+            showToast(`تم حفظ حالة "${info.name}" في السجل بنجاح`, '#15803D');
+        }
+
+        function openSavedModal() {
+            const list = getSavedCases();
+            const container = document.getElementById('saved-cases-list');
+
+            if (!list.length) {
+                container.innerHTML = `<div style="text-align:center; padding:28px 10px; color:var(--text-muted); font-size:13.5px; font-weight:700;">لا توجد حالات محفوظة في السجل حالياً</div>`;
+            } else {
+                container.innerHTML = list.map(c => `
+                    <div class="saved-card">
+                        <div style="margin-bottom:8px;">
+                            <div style="font-size:14px; font-weight:700;">${escapeHtml(c.info.name)}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.info.date)} • ${escapeHtml(c.info.normLabel)}</div>
+                            <div style="font-size:12px; color:var(--primary); font-weight:700; margin-top:2px;">دليل H: T=${c.hT} | مختلط N: T=${c.nT} | المرتفعة: ${c.elevCount}/14</div>
+                        </div>
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-primary" style="flex:1; min-height:36px; padding:6px 10px; font-size:12px;" onclick="loadSavedCase(${c.id})">استرجاع</button>
+                            <button type="button" class="btn btn-danger-outline" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="deleteSavedCase(${c.id})">حذف</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('saved-modal').classList.remove('hidden');
+        }
+
+        function closeSavedModal() {
+            document.getElementById('saved-modal').classList.add('hidden');
+        }
+
+        function loadSavedCase(id) {
+            const rec = getSavedCases().find(c => c.id === id);
+            if (!rec) return;
+
+            document.getElementById('case-name').value = rec.info.name === 'غير محدد' ? '' : rec.info.name;
+            document.getElementById('case-age').value = rec.info.ageRaw || '';
+            setGender(rec.info.genderCode || 'M');
+            document.getElementById('case-grade').value = rec.info.grade === 'غير محدد' ? '' : rec.info.grade;
+            document.getElementById('case-rater').value = rec.info.rater || 'الأم';
+            document.getElementById('case-examiner').value = rec.info.examiner || 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('case-date').value = rec.info.date;
+            updateNormPreview();
+
+            state.scores = { ...(rec.scores || {}) };
+            document.getElementById('clinical-notes-input').value = rec.notes || '';
+            state.manualNotes = Boolean(rec.notes);
+
+            closeSavedModal();
+            showToast(`تم استرجاع حالة "${rec.info.name}"`, '#1E3A5F');
+            goToStep(3);
+        }
+
+        function deleteSavedCase(id) {
+            const updated = getSavedCases().filter(c => c.id !== id);
+            localStorage.setItem(CASES_KEY, JSON.stringify(updated));
+            updateSavedCount();
+            openSavedModal();
+            showToast('تم حذف الحالة');
+        }
+
+        function fillDemoCase() {
+            document.getElementById('case-name').value = 'آدم خالد محمود (حالة تجريبية)';
+            document.getElementById('case-age').value = '8';
+            setGender('M');
+            document.getElementById('case-grade').value = 'الصف الثاني الابتدائي';
+            document.getElementById('case-rater').value = 'الأم';
+            document.getElementById('case-examiner').value = 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            updateNormPreview();
+
+            // Realistic mixed ADHD sample across 80 items
+            const pattern = [1, 2, 3, 1, 1, 0, 0, 2, 3, 2, 1, 2, 2, 0, 1, 1, 0, 3, 3, 2];
+            for (let i = 1; i <= 80; i++) {
+                state.scores[i] = pattern[(i - 1) % pattern.length];
+            }
+            state.manualNotes = false;
+
+            showToast('تمت التعبئة التجريبية السريعة', '#15803D');
+            goToStep(3);
+        }
+
+        function startNewCase() {
+            ['case-name', 'case-age', 'case-grade'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('case-rater').value = 'الأم';
+            document.getElementById('case-examiner').value = 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            setGender('');
+            updateNormPreview();
+            state.scores = {};
+            state.currentPage = 0;
+            state.manualNotes = false;
+            showToast('تم بدء حالة جديدة');
+            goToStep(1);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
